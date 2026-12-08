@@ -17,6 +17,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `resolveDbFile(root, dbFile)` resolves `--db` for every command and passes `:memory:` through instead of turning
   it into a path.
 
+### Fixed
+
+- An absolute `--ignore` pattern that sits under the library root suggests the library-relative pattern on Windows.
+  The hint compared a forward-slash root with a backslash path, so it fell back to a placeholder.
+
 ### Changed
 
 - README (English and Chinese) is reorganized like a standard project README: a table of contents, install and CLI
